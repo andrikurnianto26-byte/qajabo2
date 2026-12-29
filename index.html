@@ -5,41 +5,30 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Quality Assurance Dashboard - Area Jabo 2</title>
   <meta name="description" content="Sistem Pemantauan Kualitas & Kepatuhan - Pantau hasil temuan, skor indeks kualitas 9 cabang Area Jabo 2, dan pencapaian TQA karyawan secara real-time." />
-  <meta name="keywords" content="Quality Assurance, QA Dashboard, Mutu Kepatuhan, Area Jabo 2, TQA, Pemantauan Cabang" />
-  <meta name="author" content="Quality Assurance Area Jabo 2" />
   <meta name="theme-color" content="#0b1329" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="Quality Assurance Dashboard - Area Jabo 2" />
-  <meta property="og:description" content="Sistem Pemantauan Kualitas & Kepatuhan Terpadu Area Jabo 2." />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Quality Assurance Dashboard - Area Jabo 2" />
-  <meta name="twitter:description" content="Sistem Pemantauan Kualitas & Kepatuhan Terpadu Area Jabo 2." />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { width: 100%; height: 100%; margin: 0; padding: 0; overflow: hidden; background-color: #0b1329; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
-    .app-iframe-container { position: absolute; top: 0; left: 0; width: 100%; height: 100%; overflow: hidden; z-index: 1; }
-    #app-frame { display: block; width: 100%; height: 100%; border: none; outline: none; background-color: transparent; }
-    #app-splash { position: fixed; inset: 0; z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center; background: radial-gradient(circle at 50% 30%, #1e3a8a 0%, #0b1329 70%, #060913 100%); transition: opacity 0.45s ease, visibility 0.45s ease; color: #ffffff; user-select: none; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background-color: #0b1329; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+    .app-iframe-container { position: absolute; inset: 0; overflow: hidden; z-index: 1; }
+    #app-frame { display: block; width: 100%; height: 100%; border: none; }
+    #app-splash { position: fixed; inset: 0; z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center; background: radial-gradient(circle at 50% 30%, #1e3a8a 0%, #0b1329 70%, #060913 100%); transition: opacity 0.45s ease, visibility 0.45s ease; color: #fff; }
     #app-splash.fade-out { opacity: 0; visibility: hidden; pointer-events: none; }
-    .splash-glow { position: absolute; width: 320px; height: 320px; border-radius: 50%; background: radial-gradient(circle, rgba(59,130,246,0.3) 0%, transparent 70%); filter: blur(50px); pointer-events: none; }
-    .splash-content { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 1.5rem; max-width: 360px; }
-    .splash-badge { width: 68px; height: 68px; border-radius: 20px; background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%); display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem; box-shadow: 0 14px 28px -6px rgba(37,99,235,0.55); }
-    .splash-title { font-size: 1.25rem; font-weight: 800; color: #ffffff; margin-bottom: 0.35rem; }
-    .splash-subtitle { font-size: 0.8rem; color: rgba(255,255,255,0.72); margin-bottom: 1.75rem; font-weight: 500; }
+    .splash-content { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 1.5rem; }
+    .splash-badge { width: 68px; height: 68px; border-radius: 20px; background: linear-gradient(135deg, #2563eb, #1d4ed8); display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem; }
+    .splash-title { font-size: 1.25rem; font-weight: 800; margin-bottom: 0.35rem; }
+    .splash-subtitle { font-size: 0.8rem; color: rgba(255,255,255,0.72); margin-bottom: 1.75rem; }
     .splash-progress-track { width: 190px; height: 4px; background: rgba(255,255,255,0.12); border-radius: 9999px; overflow: hidden; position: relative; margin-bottom: 1rem; }
-    .splash-progress-bar { position: absolute; top: 0; left: -45%; width: 45%; height: 100%; border-radius: 9999px; background: linear-gradient(90deg, #60a5fa, #38bdf8); animation: indeterminateBar 1.6s infinite ease-in-out; }
-    @keyframes indeterminateBar { 0% { left: -45%; width: 45%; } 50% { left: 30%; width: 60%; } 100% { left: 100%; width: 45%; } }
-    .splash-status { font-size: 0.75rem; color: rgba(255,255,255,0.6); font-weight: 500; }
-    .failsafe-link { display: none; margin-top: 1.5rem; font-size: 0.75rem; color: #93c5fd; text-decoration: underline; cursor: pointer; background: none; border: none; font-family: inherit; }
+    .splash-progress-bar { position: absolute; top: 0; left: -45%; width: 45%; height: 100%; border-radius: 9999px; background: linear-gradient(90deg, #60a5fa, #38bdf8); animation: bar 1.6s infinite ease-in-out; }
+    @keyframes bar { 0% { left: -45%; } 50% { left: 30%; width: 60%; } 100% { left: 100%; } }
+    .splash-status { font-size: 0.75rem; color: rgba(255,255,255,0.6); }
+    .failsafe-link { display: none; margin-top: 1.5rem; font-size: 0.75rem; color: #93c5fd; text-decoration: underline; background: none; border: none; cursor: pointer; }
   </style>
 </head>
 <body>
   <div id="app-splash">
-    <div class="splash-glow"></div>
     <div class="splash-content">
       <div class="splash-badge">
-        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
       </div>
       <h1 class="splash-title">Quality Assurance</h1>
       <p class="splash-subtitle">Area Jabo 2 • Dashboard</p>
@@ -50,40 +39,31 @@
   </div>
 
   <div class="app-iframe-container">
-    <iframe
-      id="app-frame"
+    <iframe id="app-frame"
       src="https://script.google.com/macros/s/AKfycbyJViVn3d7TU_yAro7yxKQLbf-2Ca6-oNpSurUtB6Y7E-SNNwZv3H0vjLHrvGnPeQPwtQ/exec"
       title="Quality Assurance Dashboard - Area Jabo 2"
       allow="clipboard-read; clipboard-write; camera; microphone; fullscreen; geolocation; web-share"
-      loading="eager">
-    </iframe>
+      loading="eager"></iframe>
   </div>
 
   <script>
     (function () {
-      const splash = document.getElementById('app-splash');
-      const frame = document.getElementById('app-frame');
-      const statusText = document.getElementById('splash-status-text');
-      const btnFailsafe = document.getElementById('btn-failsafe');
-      let isLoaded = false;
-      function dismissSplash() {
-        if (isLoaded) return;
-        isLoaded = true;
-        if (splash) {
-          splash.classList.add('fade-out');
-          setTimeout(() => { splash.style.display = 'none'; }, 500);
-        }
+      var splash = document.getElementById('app-splash');
+      var frame = document.getElementById('app-frame');
+      var statusText = document.getElementById('splash-status-text');
+      var btn = document.getElementById('btn-failsafe');
+      var done = false;
+      function dismiss() {
+        if (done) return; done = true;
+        splash.classList.add('fade-out');
+        setTimeout(function(){ splash.style.display = 'none'; }, 500);
       }
-      if (frame) {
-        frame.addEventListener('load', function () {
-          if (statusText) statusText.textContent = 'Memuat tampilan...';
-          setTimeout(dismissSplash, 600);
-        });
-      }
-      setTimeout(dismissSplash, 4500);
-      setTimeout(function () {
-        if (btnFailsafe) btnFailsafe.style.display = 'inline-block';
-      }, 7000);
+      frame.addEventListener('load', function () {
+        statusText.textContent = 'Memuat tampilan...';
+        setTimeout(dismiss, 600);
+      });
+      setTimeout(dismiss, 4500);
+      setTimeout(function(){ btn.style.display = 'inline-block'; }, 7000);
       window.handleDirectOpen = function () {
         window.open('https://script.google.com/macros/s/AKfycbyJViVn3d7TU_yAro7yxKQLbf-2Ca6-oNpSurUtB6Y7E-SNNwZv3H0vjLHrvGnPeQPwtQ/exec', '_blank');
       };
